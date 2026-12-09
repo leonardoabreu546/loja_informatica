@@ -192,3 +192,100 @@ O trabalho é alvo de relatório que deve conter todos os elementos indicados no
 Na aula do dia 13 de janeiro de 2027 serão realizadas discussões individuais aos membros da equipa.
 
 Este projeto tem um parâmetro de avaliação que é obrigatório e tem um peso total de 50% da nota final, com uma nota mínima de 9.5 valores. A discussão individual é obrigatória, também com nota mínima de 9.5 valores.
+
+
+## FUNCIONALIDADES
+
+Gestão de produtos: criação, consulta, edição e remoção de artigos informáticos (como computadores, componentes e periféricos), com controlo de preços, quantidades em stock e especificações técnicas, bem como pesquisa e filtragem.
+
+Gestão de clientes: registo, consulta, alteração e remoção de dados dos clientes para associação e histórico de compras.
+
+Gestão de encomendas: criação, consulta, atualização e remoção de encomendas associadas a clientes e produtos, com atualização do stock disponível.
+
+Gestão de entidades auxiliares: manutenção das restantes coleções definidas na base de dados (como categorias, marcas ou fornecedores, conforme a modelação do grupo).
+
+Análise de dados e indicadores: visualização de resultados gerados por aggregation pipelines do MongoDB, como produtos mais vendidos, faturação por categoria ou artigos com stock reduzido.
+
+## COLEÇÕES
+
+Com essas **6 coleções** (`produtos`, `categorias`, `marcas`, `fornecedores`, `clientes` e `encomendas`), tens uma estrutura muito sólida e completa para uma loja de venda de produtos informáticos.
+
+Aqui tens uma proposta organizada de campos, tipos de dados e relações (seguindo a lógica de documentos embebidos e referências pedida no enunciado):
+
+### 1. Coleções e campos principais
+
+* **`categorias`**
+* `_id` (`ObjectId`)
+* `nome` (`String` — obrigatório, único, ex.: *Portáteis*, *Componentes*, *Periféricos*)
+* `descricao` (`String`)
+
+
+* **`marcas`**
+* `_id` (`ObjectId`)
+* `nome` (`String` — obrigatório, único, ex.: *Asus*, *Kingston*, *Logitech*)
+* `pais_origem` (`String`)
+* `site_oficial` (`String`)
+
+
+* **`fornecedores`**
+* `_id` (`ObjectId`)
+* `nome` (`String` — obrigatório)
+* `nif` (`String` ou `Int32` — obrigatório)
+* `contacto` (Subdocumento ou documento embebido: `email`, `telefone`)
+* `morada` (Subdocumento: `endereco`, `cod_postal`, `cidade`)
+
+
+* **`produtos`**
+* `_id` (`ObjectId`)
+* `nome` (`String` — obrigatório)
+* `sku` (`String` — obrigatório, código interno único)
+* `preco` (`Double` ou `Decimal128` — obrigatório, maior que 0)
+* `stock` (`Int32` — obrigatório, maior ou igual a 0)
+* `categoria_id` (`ObjectId` — referência a `categorias`)
+* `marca_id` (`ObjectId` — referência a `marcas`)
+* `fornecedor_id` (`ObjectId` — referência a `fornecedores`)
+* `especificacoes` (Subdocumento ou array de subdocumentos: ex. `processador`, `ram`, `armazenamento`, `garantia_meses`)
+
+
+* **`clientes`**
+* `_id` (`ObjectId`)
+* `nome` (`String` — obrigatório)
+* `email` (`String` — obrigatório)
+* `telefone` (`String`)
+* `nif` (`String` ou `Int32`)
+* `moradas` (Array de subdocumentos: `endereco`, `cod_postal`, `cidade`, `principal`)
+
+
+* **`encomendas`**
+* `_id` (`ObjectId`)
+* `cliente_id` (`ObjectId` — referência a `clientes`)
+* `data_encomenda` (`Date` — obrigatório)
+* `estado` (`String` — ex.: *Pendente*, *Paga*, *Enviada*, *Cancelada*)
+* `itens` (Array de subdocumentos: `produto_id` [`ObjectId`], `nome_produto` [`String`], `quantidade` [`Int32`], `preco_unitario` [`Double`])
+* `total` (`Double` — obrigatório, maior ou igual a 0)
+
+
+
+---
+
+### 2. Sugestão de relações para o desenho no draw.io
+
+Para respeitares as cores do enunciado (coleções a castanho; documentos/subdocumentos a azul-claro; 1:N embebido a amarelo; 1:N referência a azul-escura; N:N a verde-escura; 1:1 a laranja):
+
+* **Relação 1:N por referência (azul-escura):**
+* `categorias` -> `produtos` (`categoria_id`)
+* `marcas` -> `produtos` (`marca_id`)
+* `fornecedores` -> `produtos` (`fornecedor_id`)
+* `clientes` -> `encomendas` (`cliente_id`)
+
+
+* **Relação 1:N com documentos embebidos (amarela):**
+* `clientes` -> `moradas` (array de subdocumentos)
+* `fornecedores` -> `morada` (ou `contacto` como subdocumento/1:1 a laranja, se separares o documento)
+* `encomendas` -> `itens` (array de subdocumentos, guardando o preço no momento da compra para evitar que alterações futuras no preço do produto alterem encomendas antigas)
+
+
+
+*(Nota: se quiseres ter também uma relação **N:N a verde-escura** no diagrama, podes representar a associação entre `encomendas` e `produtos` através dos itens da encomenda ou de uma relação explícita entre ambos).*
+
+Queres que avancemos para justificar as decisões de **referências vs. documentos embebidos** (vantagens, desvantagens e mitigação) ou para começar o **esquema de validação** do MongoDB?
