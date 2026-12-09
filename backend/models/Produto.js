@@ -1,5 +1,12 @@
 const mongoose = require('mongoose');
 
+const especificacoesSchema = new mongoose.Schema({
+  processador: { type: String, trim: true },
+  ram: { type: String, trim: true },
+  armazenamento: { type: String, trim: true },
+  garantiaMeses: { type: Number, min: 0 }
+}, { _id: false });
+
 const produtoSchema = new mongoose.Schema({
   nome: {
     type: String,
@@ -8,15 +15,24 @@ const produtoSchema = new mongoose.Schema({
     minlength: [2, 'Nome deve ter pelo menos 2 caracteres'],
     maxlength: [100, 'Nome não pode exceder 100 caracteres']
   },
-  descricao: {
+  sku: {
     type: String,
+    required: [true, 'SKU é obrigatório'],
+    unique: true,
     trim: true,
-    maxlength: [1000, 'Descrição não pode exceder 1000 caracteres']
+    uppercase: true,
+    minlength: [3, 'SKU deve ter pelo menos 3 caracteres'],
+    maxlength: [50, 'SKU não pode exceder 50 caracteres']
   },
   preco: {
-    type: Number,
+    type: mongoose.Types.Decimal128,
     required: [true, 'Preço é obrigatório'],
-    min: [0, 'Preço não pode ser negativo']
+    validate: {
+      validator: function(v) {
+        return v > 0;
+      },
+      message: 'Preço deve ser maior que zero'
+    }
   },
   stock: {
     type: Number,
@@ -30,14 +46,16 @@ const produtoSchema = new mongoose.Schema({
     required: [true, 'Categoria é obrigatória']
   },
   marca: {
-    type: String,
-    trim: true,
-    maxlength: [50, 'Marca não pode exceder 50 caracteres']
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Marca',
+    required: [true, 'Marca é obrigatória']
   },
-  imagemUrl: {
-    type: String,
-    trim: true
+  fornecedor: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Fornecedor',
+    required: [true, 'Fornecedor é obrigatório']
   },
+  especificacoes: especificacoesSchema,
   ativo: {
     type: Boolean,
     default: true
@@ -46,8 +64,11 @@ const produtoSchema = new mongoose.Schema({
   timestamps: true
 });
 
-produtoSchema.index({ nome: 'text', descricao: 'text' });
+produtoSchema.index({ nome: 'text', sku: 'text' });
 produtoSchema.index({ categoria: 1 });
+produtoSchema.index({ marca: 1 });
+produtoSchema.index({ fornecedor: 1 });
 produtoSchema.index({ ativo: 1 });
+produtoSchema.index({ sku: 1 }, { unique: true });
 
 module.exports = mongoose.model('Produto', produtoSchema);
