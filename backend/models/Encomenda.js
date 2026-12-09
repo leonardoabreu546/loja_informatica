@@ -6,15 +6,25 @@ const itemEncomendaSchema = new mongoose.Schema({
     ref: 'Produto',
     required: true
   },
+  nomeProduto: {
+    type: String,
+    required: true,
+    trim: true
+  },
   quantidade: {
     type: Number,
     required: true,
     min: [1, 'Quantidade mínima é 1']
   },
   precoUnitario: {
-    type: Number,
+    type: mongoose.Types.Decimal128,
     required: true,
-    min: [0, 'Preço não pode ser negativo']
+    validate: {
+      validator: function(v) {
+        return v >= 0;
+      },
+      message: 'Preço unitário não pode ser negativo'
+    }
   }
 }, { _id: false });
 
@@ -24,7 +34,20 @@ const encomendaSchema = new mongoose.Schema({
     ref: 'Cliente',
     required: [true, 'Cliente é obrigatório']
   },
-  items: {
+  dataEncomenda: {
+    type: Date,
+    required: [true, 'Data da encomenda é obrigatória'],
+    default: Date.now
+  },
+  estado: {
+    type: String,
+    enum: {
+      values: ['Pendente', 'Paga', 'Enviada', 'Cancelada', 'Entregue'],
+      message: 'Estado inválido'
+    },
+    default: 'Pendente'
+  },
+  itens: {
     type: [itemEncomendaSchema],
     required: true,
     validate: {
@@ -35,24 +58,14 @@ const encomendaSchema = new mongoose.Schema({
     }
   },
   total: {
-    type: Number,
-    required: true,
-    min: [0, 'Total não pode ser negativo']
-  },
-  estado: {
-    type: String,
-    enum: {
-      values: ['pendente', 'confirmada', 'enviada', 'entregue', 'cancelada'],
-      message: 'Estado inválido'
-    },
-    default: 'pendente'
-  },
-  dataEncomenda: {
-    type: Date,
-    default: Date.now
-  },
-  dataEntrega: {
-    type: Date
+    type: mongoose.Types.Decimal128,
+    required: [true, 'Total é obrigatório'],
+    validate: {
+      validator: function(v) {
+        return v >= 0;
+      },
+      message: 'Total não pode ser negativo'
+    }
   },
   observacoes: {
     type: String,
