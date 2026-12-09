@@ -1,12 +1,10 @@
 const mongoose = require('mongoose');
 
-const enderecoSchema = new mongoose.Schema({
-  rua: { type: String, required: true, trim: true },
-  numero: { type: String, required: true, trim: true },
-  complemento: { type: String, trim: true },
-  codigoPostal: { type: String, required: true, trim: true },
-  localidade: { type: String, required: true, trim: true },
-  pais: { type: String, required: true, trim: true, default: 'Portugal' }
+const moradaSchema = new mongoose.Schema({
+  endereco: { type: String, required: true, trim: true },
+  codPostal: { type: String, required: true, trim: true },
+  cidade: { type: String, required: true, trim: true },
+  principal: { type: Boolean, default: false }
 }, { _id: false });
 
 const clienteSchema = new mongoose.Schema({
@@ -37,7 +35,15 @@ const clienteSchema = new mongoose.Schema({
     trim: true,
     match: [/^\d{9}$/, 'NIF deve ter 9 dígitos']
   },
-  endereco: enderecoSchema,
+  moradas: {
+    type: [moradaSchema],
+    validate: {
+      validator: function(v) {
+        return v && v.length > 0;
+      },
+      message: 'Cliente deve ter pelo menos uma morada'
+    }
+  },
   ativo: {
     type: Boolean,
     default: true
