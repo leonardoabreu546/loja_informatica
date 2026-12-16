@@ -1,0 +1,10 @@
+<div class="erros" role="alert" ng-if="campo.$touched || formulario.$submitted" ng-messages="campo.$error">
+  <p ng-message="required">Preenche este campo.</p>
+  <p ng-message="number">Escreve um número.</p>
+  <p ng-message="minlength">O texto é demasiado curto.</p>
+  <p ng-message="maxlength">O texto é demasiado longo.</p>
+  <p ng-message="min">O valor é demasiado baixo.</p>
+  <p ng-message="max">O valor é demasiado alto.</p>
+  <p ng-message="step">O valor tem casas decimais a mais.</p>
+  <p ng-message="pattern, email, url">{{formato || 'O formato não é válido.'}}</p>
+</div>

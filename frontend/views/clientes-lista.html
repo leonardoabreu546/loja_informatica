@@ -1,0 +1,40 @@
+<div class="cabecalho">
+  <h1>Clientes</h1>
+  <a class="botao" href="#!/clientes/criar">Criar cliente</a>
+</div>
+
+<div class="filtros">
+  <div class="campo">
+    <label for="pesquisa">Pesquisar por nome ou apelido</label>
+    <input id="pesquisa" type="search" placeholder="Ex.: Silva" ng-model="vm.lista.filtros.search"
+           ng-model-options="{debounce: 300}" ng-change="vm.lista.filtrar()">
+  </div>
+  <div class="campo">
+    <label for="ativo">Estado</label>
+    <select id="ativo" ng-model="vm.lista.filtros.ativo" ng-change="vm.lista.filtrar()"
+            ng-options="o.valor as o.nome for o in [{valor: true, nome: 'Ativos'}, {valor: false, nome: 'Inativos'}]"><option value="">Todos</option></select>
+  </div>
+  <button type="button" class="botao secundario" ng-click="vm.limparFiltros()">Limpar filtros</button>
+</div>
+
+<div class="tabela" ng-if="vm.lista.dados.length">
+  <table>
+    <thead><tr><th>Nome</th><th>Telefone</th><th>NIF</th><th>Cidade</th><th>Estado</th><th><span class="so-leitor">Ações</span></th></tr></thead>
+    <tbody>
+      <tr ng-repeat="cliente in vm.lista.dados track by cliente._id">
+        <td><strong>{{cliente.nome}}</strong><span class="secundaria">{{cliente.email}}</span></td>
+        <td>{{cliente.telefone}}</td>
+        <td>{{cliente.nif}}</td>
+        <td>{{vm.moradaPrincipal(cliente).cidade}}</td>
+        <td>{{cliente.ativo ? 'Ativo' : 'Inativo'}}</td>
+        <td class="acoes-linha">
+          <a ng-href="#!/encomendas?cliente={{cliente._id}}" aria-label="Ver encomendas de {{cliente.nome}}">Ver encomendas</a>
+          <a ng-href="#!/clientes/{{cliente._id}}" aria-label="Editar {{cliente.nome}}">Editar</a>
+          <button type="button" ng-click="vm.eliminar(cliente)" aria-label="Eliminar {{cliente.nome}}">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="vazio" ng-if="vm.lista.carregada && !vm.lista.dados.length">Nenhum cliente encontrado. A pesquisa procura palavras completas.</p>
+<ng-include src="'views/paginacao.html'"></ng-include>

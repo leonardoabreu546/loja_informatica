@@ -1,0 +1,39 @@
+<div ng-if="vm.encomenda">
+  <h1>Encomenda de {{vm.encomenda.cliente.nome || 'cliente eliminado'}}</h1>
+  <p class="introducao">Criada em {{vm.encomenda.dataEncomenda | date:'dd/MM/yyyy'}}. Só o estado e as observações podem ser alterados.</p>
+
+  <div class="tabela">
+    <table>
+      <thead><tr><th>Artigo</th><th class="numero">Quantidade</th><th class="numero">Preço unitário</th><th class="numero">Subtotal</th></tr></thead>
+      <tbody>
+        <tr ng-repeat="item in vm.encomenda.itens">
+          <td>{{item.nomeProduto}}</td>
+          <td class="numero">{{item.quantidade}}</td>
+          <td class="numero">{{item.precoUnitario | currency}}</td>
+          <td class="numero">{{item.precoUnitario * item.quantidade | currency}}</td>
+        </tr>
+      </tbody>
+      <tfoot><tr><th colspan="3" scope="row">Total</th><td class="numero">{{vm.encomenda.total | currency}}</td></tr></tfoot>
+    </table>
+  </div>
+
+  <form name="form" class="formulario" novalidate ng-submit="vm.guardar(form)">
+    <div class="campo curto">
+      <label for="estado">Estado</label>
+      <select id="estado" name="estado" ng-model="vm.encomenda.estado" required
+              ng-disabled="vm.estados.length === 1" ng-options="e for e in vm.estados"></select>
+      <p class="ajuda" ng-if="vm.estados.length === 1">Uma encomenda {{vm.estadoOriginal | lowercase}} já não muda de estado.</p>
+      <p class="ajuda" ng-if="vm.encomenda.estado === 'Cancelada' && vm.estadoOriginal !== 'Cancelada'">Cancelar não devolve as quantidades ao stock. Para isso, elimina a encomenda na lista.</p>
+    </div>
+    <div class="campo">
+      <label for="observacoes">Observações <small>(opcional)</small></label>
+      <textarea id="observacoes" name="observacoes" rows="3" ng-model="vm.encomenda.observacoes" ng-maxlength="500"></textarea>
+      <erros-campo campo="form.observacoes"></erros-campo>
+    </div>
+
+    <div class="acoes">
+      <button type="submit" class="botao" ng-disabled="vm.aGuardar">Guardar encomenda</button>
+      <a class="botao secundario" href="#!/encomendas">Cancelar</a>
+    </div>
+  </form>
+</div>

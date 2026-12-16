@@ -1,0 +1,20 @@
+<h1>{{vm.id ? 'Editar categoria' : 'Criar categoria'}}</h1>
+
+<form name="form" class="formulario" novalidate ng-submit="vm.guardar(form)">
+  <div class="campo">
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" type="text" ng-model="vm.categoria.nome" required ng-minlength="2" ng-maxlength="50">
+    <erros-campo campo="form.nome"></erros-campo>
+  </div>
+  <div class="campo">
+    <label for="descricao">Descrição <small>(opcional)</small></label>
+    <textarea id="descricao" name="descricao" rows="3" ng-model="vm.categoria.descricao" ng-maxlength="200"></textarea>
+    <erros-campo campo="form.descricao"></erros-campo>
+  </div>
+  <label class="opcao"><input type="checkbox" ng-model="vm.categoria.ativa"> Categoria ativa</label>
+
+  <div class="acoes">
+    <button type="submit" class="botao" ng-disabled="vm.aGuardar">Guardar categoria</button>
+    <a class="botao secundario" href="#!/categorias">Cancelar</a>
+  </div>
+</form>

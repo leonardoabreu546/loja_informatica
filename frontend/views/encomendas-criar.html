@@ -1,0 +1,44 @@
+<h1>Criar encomenda</h1>
+
+<form name="form" class="formulario" novalidate ng-submit="vm.guardar(form)">
+  <div class="campo">
+    <label for="cliente">Cliente</label>
+    <select id="cliente" name="cliente" ng-model="vm.encomenda.cliente" required
+            ng-options="c._id as c.nome for c in vm.clientes"><option value="">Escolher</option></select>
+    <erros-campo campo="form.cliente"></erros-campo>
+  </div>
+
+  <fieldset>
+    <legend>Artigos</legend>
+    <div class="linha-artigo" ng-repeat="linha in vm.linhas" ng-form="artigo">
+      <div class="campo">
+        <label for="produto{{$index}}">Produto</label>
+        <select id="produto{{$index}}" name="produto" ng-model="linha.produto" required
+                ng-options="p as (p.nome + ' (' + p.stock + ' em stock)') disable when vm.indisponivel(p, linha) for p in vm.produtos"><option value="">Escolher</option></select>
+        <erros-campo campo="artigo.produto"></erros-campo>
+      </div>
+      <div class="campo quantidade">
+        <label for="quantidade{{$index}}">Quantidade</label>
+        <input id="quantidade{{$index}}" name="quantidade" type="number" min="1" step="1" ng-max="linha.produto.stock" ng-model="linha.quantidade" required>
+        <erros-campo campo="artigo.quantidade"></erros-campo>
+      </div>
+      <p class="subtotal">{{vm.subtotal(linha) | currency}}</p>
+      <button type="button" class="botao secundario" ng-disabled="vm.linhas.length === 1" ng-click="vm.removerLinha($index)" aria-label="Remover artigo {{$index + 1}}">Remover</button>
+    </div>
+    <div class="rodape-linha">
+      <button type="button" class="botao secundario" ng-click="vm.adicionarLinha()">Adicionar artigo</button>
+      <p class="total">Total {{vm.total() | currency}}</p>
+    </div>
+  </fieldset>
+
+  <div class="campo">
+    <label for="observacoes">Observações <small>(opcional)</small></label>
+    <textarea id="observacoes" name="observacoes" rows="3" ng-model="vm.encomenda.observacoes" ng-maxlength="500"></textarea>
+    <erros-campo campo="form.observacoes"></erros-campo>
+  </div>
+
+  <div class="acoes">
+    <button type="submit" class="botao" ng-disabled="vm.aGuardar">Criar encomenda</button>
+    <a class="botao secundario" href="#!/encomendas">Cancelar</a>
+  </div>
+</form>

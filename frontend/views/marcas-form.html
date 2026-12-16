@@ -1,0 +1,24 @@
+<h1>{{vm.id ? 'Editar marca' : 'Criar marca'}}</h1>
+
+<form name="form" class="formulario" novalidate ng-submit="vm.guardar(form)">
+  <div class="campo">
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" type="text" ng-model="vm.marca.nome" required ng-minlength="2" ng-maxlength="50">
+    <erros-campo campo="form.nome"></erros-campo>
+  </div>
+  <div class="campo">
+    <label for="paisOrigem">País de origem <small>(opcional)</small></label>
+    <input id="paisOrigem" name="paisOrigem" type="text" ng-model="vm.marca.paisOrigem" ng-maxlength="50">
+    <erros-campo campo="form.paisOrigem"></erros-campo>
+  </div>
+  <div class="campo">
+    <label for="siteOficial">Site oficial <small>(opcional)</small></label>
+    <input id="siteOficial" name="siteOficial" type="url" placeholder="https://" ng-model="vm.marca.siteOficial" ng-pattern="/^https?:\/\/.+/">
+    <erros-campo campo="form.siteOficial" formato="O endereço tem de começar por http:// ou https://."></erros-campo>
+  </div>
+
+  <div class="acoes">
+    <button type="submit" class="botao" ng-disabled="vm.aGuardar">Guardar marca</button>
+    <a class="botao secundario" href="#!/marcas">Cancelar</a>
+  </div>
+</form>

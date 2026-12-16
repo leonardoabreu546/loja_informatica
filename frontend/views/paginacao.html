@@ -1,0 +1,7 @@
+<div class="paginacao" ng-if="vm.lista.paginas > 1">
+  <button type="button" class="botao secundario" ng-disabled="vm.lista.pagina <= 1"
+          ng-click="vm.lista.mudarPagina(vm.lista.pagina - 1)">Anterior</button>
+  <span>Página {{vm.lista.pagina}} de {{vm.lista.paginas}}</span>
+  <button type="button" class="botao secundario" ng-disabled="vm.lista.pagina >= vm.lista.paginas"
+          ng-click="vm.lista.mudarPagina(vm.lista.pagina + 1)">Seguinte</button>
+</div>

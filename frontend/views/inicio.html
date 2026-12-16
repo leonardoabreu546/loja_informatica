@@ -1,0 +1,41 @@
+<div ng-if="vm.carregado">
+  <h1 class="resumo">
+    <ng-pluralize count="vm.pendentes" when="{'0': 'Não há encomendas pendentes', 'one': 'Há 1 encomenda pendente', 'other': 'Há {} encomendas pendentes'}"></ng-pluralize>
+    e
+    <ng-pluralize count="vm.stockReduzido.length" when="{'0': 'nenhum produto está com stock reduzido', 'one': '1 produto está com stock reduzido', 'other': '{} produtos estão com stock reduzido'}"></ng-pluralize>.
+  </h1>
+
+  <div class="duas-colunas">
+    <section>
+      <div class="cabecalho">
+        <h2>Últimas encomendas</h2>
+        <a class="botao" href="#!/encomendas/criar">Criar encomenda</a>
+      </div>
+      <div class="tabela" ng-if="vm.recentes.length">
+        <table>
+          <thead><tr><th>Data</th><th>Cliente</th><th>Estado</th><th class="numero">Total</th></tr></thead>
+          <tbody>
+            <tr ng-repeat="encomenda in vm.recentes track by encomenda._id">
+              <td><a ng-href="#!/encomendas/{{encomenda._id}}">{{encomenda.dataEncomenda | date:'dd/MM/yyyy'}}</a></td>
+              <td>{{encomenda.cliente.nome || 'Cliente eliminado'}}</td>
+              <td><span class="estado" ng-class="encomenda.estado">{{encomenda.estado}}</span></td>
+              <td class="numero">{{encomenda.total | currency}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="vazio" ng-if="!vm.recentes.length">Ainda não há encomendas.</p>
+    </section>
+
+    <section>
+      <div class="cabecalho"><h2>Produtos a repor</h2></div>
+      <ul class="repor" ng-if="vm.stockReduzido.length">
+        <li ng-repeat="produto in vm.stockReduzido track by produto._id">
+          <a ng-href="#!/produtos/{{produto._id}}">{{produto.nome}}</a>
+          <medidor-stock valor="produto.stock"></medidor-stock>
+        </li>
+      </ul>
+      <p class="vazio" ng-if="!vm.stockReduzido.length">Todos os produtos têm mais de 10 unidades.</p>
+    </section>
+  </div>
+</div>

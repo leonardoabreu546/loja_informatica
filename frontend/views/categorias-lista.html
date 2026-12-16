@@ -1,0 +1,22 @@
+<div class="cabecalho">
+  <h1>Categorias</h1>
+  <a class="botao" href="#!/categorias/criar">Criar categoria</a>
+</div>
+
+<div class="tabela" ng-if="vm.categorias.length">
+  <table>
+    <thead><tr><th>Nome</th><th>Descrição</th><th>Estado</th><th><span class="so-leitor">Ações</span></th></tr></thead>
+    <tbody>
+      <tr ng-repeat="categoria in vm.categorias track by categoria._id">
+        <td><strong>{{categoria.nome}}</strong></td>
+        <td>{{categoria.descricao}}</td>
+        <td>{{categoria.ativa ? 'Ativa' : 'Inativa'}}</td>
+        <td class="acoes-linha">
+          <a ng-href="#!/categorias/{{categoria._id}}" aria-label="Editar {{categoria.nome}}">Editar</a>
+          <button type="button" ng-click="vm.eliminar(categoria)" aria-label="Eliminar {{categoria.nome}}">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="vazio" ng-if="vm.categorias.length === 0">Ainda não há categorias. Cria a primeira para poderes registar produtos.</p>

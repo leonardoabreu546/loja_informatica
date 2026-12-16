@@ -1,0 +1,23 @@
+<div class="cabecalho">
+  <h1>Fornecedores</h1>
+  <a class="botao" href="#!/fornecedores/criar">Criar fornecedor</a>
+</div>
+
+<div class="tabela" ng-if="vm.fornecedores.length">
+  <table>
+    <thead><tr><th>Nome</th><th>NIF</th><th>Contacto</th><th>Cidade</th><th><span class="so-leitor">Ações</span></th></tr></thead>
+    <tbody>
+      <tr ng-repeat="fornecedor in vm.fornecedores track by fornecedor._id">
+        <td><strong>{{fornecedor.nome}}</strong></td>
+        <td>{{fornecedor.nif}}</td>
+        <td>{{fornecedor.contacto.email}}<span class="secundaria">{{fornecedor.contacto.telefone}}</span></td>
+        <td>{{fornecedor.morada.cidade}}</td>
+        <td class="acoes-linha">
+          <a ng-href="#!/fornecedores/{{fornecedor._id}}" aria-label="Editar {{fornecedor.nome}}">Editar</a>
+          <button type="button" ng-click="vm.eliminar(fornecedor)" aria-label="Eliminar {{fornecedor.nome}}">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="vazio" ng-if="vm.fornecedores.length === 0">Ainda não há fornecedores. Cria o primeiro para poderes registar produtos.</p>

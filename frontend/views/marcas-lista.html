@@ -1,0 +1,22 @@
+<div class="cabecalho">
+  <h1>Marcas</h1>
+  <a class="botao" href="#!/marcas/criar">Criar marca</a>
+</div>
+
+<div class="tabela" ng-if="vm.marcas.length">
+  <table>
+    <thead><tr><th>Nome</th><th>País de origem</th><th>Site oficial</th><th><span class="so-leitor">Ações</span></th></tr></thead>
+    <tbody>
+      <tr ng-repeat="marca in vm.marcas track by marca._id">
+        <td><strong>{{marca.nome}}</strong></td>
+        <td>{{marca.paisOrigem}}</td>
+        <td><a ng-if="marca.siteOficial" ng-href="{{marca.siteOficial}}" target="_blank" rel="noopener">{{marca.siteOficial}}</a></td>
+        <td class="acoes-linha">
+          <a ng-href="#!/marcas/{{marca._id}}" aria-label="Editar {{marca.nome}}">Editar</a>
+          <button type="button" ng-click="vm.eliminar(marca)" aria-label="Eliminar {{marca.nome}}">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="vazio" ng-if="vm.marcas.length === 0">Ainda não há marcas. Cria a primeira para poderes registar produtos.</p>

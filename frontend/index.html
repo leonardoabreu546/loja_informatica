@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-PT" ng-app="lojaInformatica" ng-strict-di ng-controller="AppController as app">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title ng-bind="app.titulo() + ' | Loja de Informática'">Loja de Informática</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="node_modules/@fontsource/ibm-plex-sans/400.css">
+  <link rel="stylesheet" href="node_modules/@fontsource/ibm-plex-sans/600.css">
+  <link rel="stylesheet" href="node_modules/@fontsource/ibm-plex-sans-condensed/600.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="#!/">Loja de Informática</a>
+    <nav aria-label="Principal">
+      <a ng-repeat="item in app.menu" ng-href="#!{{item.caminho}}"
+         ng-class="{ativo: app.estaAtivo(item.caminho)}"
+         ng-attr-aria-current="{{app.estaAtivo(item.caminho) ? 'page' : undefined}}">{{item.nome}}</a>
+    </nav>
+  </header>
+
+  <main ng-view></main>
+
+  <div class="avisos" aria-live="polite">
+    <div class="aviso" ng-class="app.avisos.atual.tipo" ng-if="app.avisos.atual">
+      <span>{{app.avisos.atual.texto}}</span>
+      <button type="button" ng-click="app.avisos.limpar()">Fechar</button>
+    </div>
+  </div>
+
+  <caixa-confirmacao></caixa-confirmacao>
+
+  <script src="node_modules/angular/angular.min.js"></script>
+  <script src="node_modules/angular-route/angular-route.min.js"></script>
+  <script src="node_modules/angular-messages/angular-messages.min.js"></script>
+  <script src="node_modules/angular-i18n/angular-locale_pt-pt.js"></script>
+
+  <script src="js/app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/avisos.js"></script>
+  <script src="js/services/confirmar.js"></script>
+  <script src="js/services/eliminarRegisto.js"></script>
+  <script src="js/services/listaPaginada.js"></script>
+  <script src="js/directives/caixaConfirmacao.js"></script>
+  <script src="js/directives/errosCampo.js"></script>
+  <script src="js/directives/medidorStock.js"></script>
+  <script src="js/controllers/app.js"></script>
+  <script src="js/controllers/inicio.js"></script>
+  <script src="js/controllers/categorias.js"></script>
+  <script src="js/controllers/marcas.js"></script>
+  <script src="js/controllers/fornecedores.js"></script>
+  <script src="js/controllers/produtos.js"></script>
+  <script src="js/controllers/clientes.js"></script>
+  <script src="js/controllers/encomendas.js"></script>
+</body>
+</html>

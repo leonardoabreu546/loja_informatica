@@ -1,0 +1,39 @@
+<div class="cabecalho">
+  <h1>Encomendas</h1>
+  <a class="botao" href="#!/encomendas/criar">Criar encomenda</a>
+</div>
+
+<div class="filtros">
+  <div class="campo">
+    <label for="cliente">Cliente</label>
+    <select id="cliente" ng-model="vm.lista.filtros.cliente" ng-change="vm.filtrar()"
+            ng-options="c._id as c.nome for c in vm.clientes"><option value="">Todos</option></select>
+  </div>
+  <div class="campo">
+    <label for="estado">Estado</label>
+    <select id="estado" ng-model="vm.lista.filtros.estado" ng-change="vm.filtrar()"
+            ng-options="e for e in vm.estados"><option value="">Todos</option></select>
+  </div>
+  <button type="button" class="botao secundario" ng-click="vm.limparFiltros()">Limpar filtros</button>
+</div>
+
+<div class="tabela" ng-if="vm.lista.dados.length">
+  <table>
+    <thead><tr><th>Data</th><th>Cliente</th><th>Artigos</th><th>Estado</th><th class="numero">Total</th><th><span class="so-leitor">Ações</span></th></tr></thead>
+    <tbody>
+      <tr ng-repeat="encomenda in vm.lista.dados track by encomenda._id">
+        <td>{{encomenda.dataEncomenda | date:'dd/MM/yyyy'}}</td>
+        <td><strong>{{encomenda.cliente.nome || 'Cliente eliminado'}}</strong></td>
+        <td><span class="artigo" ng-repeat="item in encomenda.itens">{{item.quantidade}} × {{item.nomeProduto}}</span></td>
+        <td><span class="estado" ng-class="encomenda.estado">{{encomenda.estado}}</span></td>
+        <td class="numero">{{encomenda.total | currency}}</td>
+        <td class="acoes-linha">
+          <a ng-href="#!/encomendas/{{encomenda._id}}">Editar</a>
+          <button type="button" ng-if="vm.podeEliminar(encomenda)" ng-click="vm.eliminar(encomenda)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="vazio" ng-if="vm.lista.carregada && !vm.lista.dados.length">Nenhuma encomenda encontrada.</p>
+<ng-include src="'views/paginacao.html'"></ng-include>

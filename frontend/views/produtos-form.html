@@ -1,0 +1,78 @@
+<h1>{{vm.id ? 'Editar produto' : 'Criar produto'}}</h1>
+
+<form name="form" class="formulario" novalidate ng-submit="vm.guardar(form)">
+  <div class="campo">
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" type="text" ng-model="vm.produto.nome" required ng-minlength="2" ng-maxlength="100">
+    <erros-campo campo="form.nome"></erros-campo>
+  </div>
+  <div class="linha-campos">
+    <div class="campo">
+      <label for="sku">SKU</label>
+      <input id="sku" name="sku" type="text" ng-model="vm.produto.sku" required ng-minlength="3" ng-maxlength="50">
+      <erros-campo campo="form.sku"></erros-campo>
+    </div>
+    <div class="campo">
+      <label for="preco">Preço (€)</label>
+      <input id="preco" name="preco" type="number" min="0.01" step="0.01" ng-model="vm.produto.preco" required>
+      <erros-campo campo="form.preco"></erros-campo>
+    </div>
+    <div class="campo">
+      <label for="stock">Stock</label>
+      <input id="stock" name="stock" type="number" min="0" step="1" ng-model="vm.produto.stock" required>
+      <erros-campo campo="form.stock"></erros-campo>
+    </div>
+  </div>
+  <div class="linha-campos">
+    <div class="campo">
+      <label for="categoria">Categoria</label>
+      <select id="categoria" name="categoria" ng-model="vm.produto.categoria" required
+              ng-options="c._id as c.nome for c in vm.opcoes.categorias"><option value="">Escolher</option></select>
+      <erros-campo campo="form.categoria"></erros-campo>
+    </div>
+    <div class="campo">
+      <label for="marca">Marca</label>
+      <select id="marca" name="marca" ng-model="vm.produto.marca" required
+              ng-options="m._id as m.nome for m in vm.opcoes.marcas"><option value="">Escolher</option></select>
+      <erros-campo campo="form.marca"></erros-campo>
+    </div>
+    <div class="campo">
+      <label for="fornecedor">Fornecedor</label>
+      <select id="fornecedor" name="fornecedor" ng-model="vm.produto.fornecedor" required
+              ng-options="f._id as f.nome for f in vm.opcoes.fornecedores"><option value="">Escolher</option></select>
+      <erros-campo campo="form.fornecedor"></erros-campo>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend>Especificações <small>(opcional)</small></legend>
+    <div class="linha-campos">
+      <div class="campo">
+        <label for="processador">Processador</label>
+        <input id="processador" type="text" ng-model="vm.produto.especificacoes.processador">
+      </div>
+      <div class="campo">
+        <label for="ram">RAM</label>
+        <input id="ram" type="text" ng-model="vm.produto.especificacoes.ram">
+      </div>
+    </div>
+    <div class="linha-campos">
+      <div class="campo">
+        <label for="armazenamento">Armazenamento</label>
+        <input id="armazenamento" type="text" ng-model="vm.produto.especificacoes.armazenamento">
+      </div>
+      <div class="campo">
+        <label for="garantia">Garantia (meses)</label>
+        <input id="garantia" name="garantia" type="number" min="0" step="1" ng-model="vm.produto.especificacoes.garantiaMeses">
+        <erros-campo campo="form.garantia"></erros-campo>
+      </div>
+    </div>
+  </fieldset>
+
+  <label class="opcao"><input type="checkbox" ng-model="vm.produto.ativo"> Produto ativo, disponível para encomendas</label>
+
+  <div class="acoes">
+    <button type="submit" class="botao" ng-disabled="vm.aGuardar">Guardar produto</button>
+    <a class="botao secundario" href="#!/produtos">Cancelar</a>
+  </div>
+</form>

@@ -1,0 +1,57 @@
+<div class="cabecalho">
+  <h1>Produtos</h1>
+  <a class="botao" href="#!/produtos/criar">Criar produto</a>
+</div>
+
+<div class="filtros">
+  <div class="campo">
+    <label for="pesquisa">Pesquisar no nome ou SKU</label>
+    <input id="pesquisa" type="search" placeholder="Ex.: Kingston" ng-model="vm.lista.filtros.search"
+           ng-model-options="{debounce: 300}" ng-change="vm.lista.filtrar()">
+  </div>
+  <div class="campo">
+    <label for="categoria">Categoria</label>
+    <select id="categoria" ng-model="vm.lista.filtros.categoria" ng-change="vm.lista.filtrar()"
+            ng-options="c._id as c.nome for c in vm.opcoes.categorias"><option value="">Todas</option></select>
+  </div>
+  <div class="campo">
+    <label for="marca">Marca</label>
+    <select id="marca" ng-model="vm.lista.filtros.marca" ng-change="vm.lista.filtrar()"
+            ng-options="m._id as m.nome for m in vm.opcoes.marcas"><option value="">Todas</option></select>
+  </div>
+  <div class="campo">
+    <label for="fornecedor">Fornecedor</label>
+    <select id="fornecedor" ng-model="vm.lista.filtros.fornecedor" ng-change="vm.lista.filtrar()"
+            ng-options="f._id as f.nome for f in vm.opcoes.fornecedores"><option value="">Todos</option></select>
+  </div>
+  <div class="campo">
+    <label for="ativo">Estado</label>
+    <select id="ativo" ng-model="vm.lista.filtros.ativo" ng-change="vm.lista.filtrar()"
+            ng-options="o.valor as o.nome for o in [{valor: true, nome: 'Ativos'}, {valor: false, nome: 'Inativos'}]"><option value="">Todos</option></select>
+  </div>
+  <button type="button" class="botao secundario" ng-click="vm.limparFiltros()">Limpar filtros</button>
+</div>
+
+<div class="tabela" ng-if="vm.lista.dados.length">
+  <table>
+    <thead>
+      <tr><th>Produto</th><th>Categoria</th><th>Marca</th><th class="numero">Preço</th><th>Stock</th><th>Estado</th><th><span class="so-leitor">Ações</span></th></tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="produto in vm.lista.dados track by produto._id">
+        <td><strong>{{produto.nome}}</strong><span class="secundaria">{{produto.sku}}</span></td>
+        <td>{{produto.categoria.nome || 'Sem categoria'}}</td>
+        <td>{{produto.marca.nome || 'Sem marca'}}</td>
+        <td class="numero">{{produto.preco | currency}}</td>
+        <td><medidor-stock valor="produto.stock"></medidor-stock></td>
+        <td>{{produto.ativo ? 'Ativo' : 'Inativo'}}</td>
+        <td class="acoes-linha">
+          <a ng-href="#!/produtos/{{produto._id}}" aria-label="Editar {{produto.nome}}">Editar</a>
+          <button type="button" ng-click="vm.eliminar(produto)" aria-label="Eliminar {{produto.nome}}">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="vazio" ng-if="vm.lista.carregada && !vm.lista.dados.length">Nenhum produto encontrado. A pesquisa procura palavras completas.</p>
+<ng-include src="'views/paginacao.html'"></ng-include>

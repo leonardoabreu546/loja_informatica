@@ -1,0 +1,59 @@
+<h1>{{vm.id ? 'Editar cliente' : 'Criar cliente'}}</h1>
+
+<form name="form" class="formulario" novalidate ng-submit="vm.guardar(form)">
+  <div class="campo">
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" type="text" ng-model="vm.cliente.nome" required ng-minlength="2" ng-maxlength="100">
+    <erros-campo campo="form.nome"></erros-campo>
+  </div>
+  <div class="campo">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" ng-model="vm.cliente.email" required ng-pattern="/^\S+@\S+\.\S+$/">
+    <erros-campo campo="form.email" formato="Escreve um email válido, como nome@email.pt."></erros-campo>
+  </div>
+  <div class="linha-campos">
+    <div class="campo">
+      <label for="telefone">Telefone <small>(opcional)</small></label>
+      <input id="telefone" name="telefone" type="tel" ng-model="vm.cliente.telefone" ng-pattern="/^\+?[\d\s\-]{9,}$/">
+      <erros-campo campo="form.telefone" formato="O telefone tem pelo menos 9 dígitos."></erros-campo>
+    </div>
+    <div class="campo">
+      <label for="nif">NIF <small>(opcional)</small></label>
+      <input id="nif" name="nif" type="text" inputmode="numeric" ng-model="vm.cliente.nif" ng-pattern="/^\d{9}$/">
+      <erros-campo campo="form.nif" formato="O NIF tem 9 dígitos."></erros-campo>
+    </div>
+  </div>
+
+  <fieldset ng-repeat="morada in vm.cliente.moradas" ng-form="linha">
+    <legend>Morada {{$index + 1}}</legend>
+    <div class="campo">
+      <label for="endereco{{$index}}">Endereço</label>
+      <input id="endereco{{$index}}" name="endereco" type="text" ng-model="morada.endereco" required>
+      <erros-campo campo="linha.endereco"></erros-campo>
+    </div>
+    <div class="linha-campos">
+      <div class="campo">
+        <label for="codPostal{{$index}}">Código postal</label>
+        <input id="codPostal{{$index}}" name="codPostal" type="text" placeholder="9000-123" ng-model="morada.codPostal" required>
+        <erros-campo campo="linha.codPostal"></erros-campo>
+      </div>
+      <div class="campo">
+        <label for="cidade{{$index}}">Cidade</label>
+        <input id="cidade{{$index}}" name="cidade" type="text" ng-model="morada.cidade" required>
+        <erros-campo campo="linha.cidade"></erros-campo>
+      </div>
+    </div>
+    <div class="rodape-linha">
+      <label class="opcao"><input type="radio" name="principal" ng-model="vm.indicePrincipal" ng-value="$index"> Morada principal</label>
+      <button type="button" class="botao secundario" ng-if="vm.cliente.moradas.length > 1" ng-click="vm.removerMorada($index)">Remover morada</button>
+    </div>
+  </fieldset>
+  <button type="button" class="botao secundario" ng-click="vm.adicionarMorada()">Adicionar morada</button>
+
+  <label class="opcao"><input type="checkbox" ng-model="vm.cliente.ativo"> Cliente ativo, pode fazer encomendas</label>
+
+  <div class="acoes">
+    <button type="submit" class="botao" ng-disabled="vm.aGuardar">Guardar cliente</button>
+    <a class="botao secundario" href="#!/clientes">Cancelar</a>
+  </div>
+</form>
