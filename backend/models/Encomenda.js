@@ -17,14 +17,9 @@ const itemEncomendaSchema = new mongoose.Schema({
     min: [1, 'Quantidade mínima é 1']
   },
   precoUnitario: {
-    type: mongoose.Types.Decimal128,
+    type: Number,
     required: true,
-    validate: {
-      validator: function(v) {
-        return v >= 0;
-      },
-      message: 'Preço unitário não pode ser negativo'
-    }
+    min: [0, 'Preço unitário não pode ser negativo']
   }
 }, { _id: false });
 
@@ -58,14 +53,9 @@ const encomendaSchema = new mongoose.Schema({
     }
   },
   total: {
-    type: mongoose.Types.Decimal128,
+    type: Number,
     required: [true, 'Total é obrigatório'],
-    validate: {
-      validator: function(v) {
-        return v >= 0;
-      },
-      message: 'Total não pode ser negativo'
-    }
+    min: [0, 'Total não pode ser negativo']
   },
   observacoes: {
     type: String,

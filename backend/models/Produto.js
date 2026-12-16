@@ -25,14 +25,9 @@ const produtoSchema = new mongoose.Schema({
     maxlength: [50, 'SKU não pode exceder 50 caracteres']
   },
   preco: {
-    type: mongoose.Types.Decimal128,
+    type: Number,
     required: [true, 'Preço é obrigatório'],
-    validate: {
-      validator: function(v) {
-        return v > 0;
-      },
-      message: 'Preço deve ser maior que zero'
-    }
+    min: [0, 'Preço não pode ser negativo']
   },
   stock: {
     type: Number,
