@@ -14,12 +14,12 @@
   <div class="linha-campos">
     <div class="campo">
       <label for="telefone">Telefone <small>(opcional)</small></label>
-      <input id="telefone" name="telefone" type="tel" ng-model="vm.cliente.telefone" ng-pattern="/^\+?[\d\s\-]{9,}$/">
+      <input id="telefone" name="telefone" type="tel" ng-model="vm.cliente.telefone" ng-pattern="/^\+?[\d\s\-]{9,}$/" apenas-telefone>
       <erros-campo campo="form.telefone" formato="O telefone tem pelo menos 9 dígitos."></erros-campo>
     </div>
     <div class="campo">
       <label for="nif">NIF <small>(opcional)</small></label>
-      <input id="nif" name="nif" type="text" inputmode="numeric" ng-model="vm.cliente.nif" ng-pattern="/^\d{9}$/">
+      <input id="nif" name="nif" type="text" inputmode="numeric" ng-model="vm.cliente.nif" ng-pattern="/^\d{9}$/" apenas-numeros>
       <erros-campo campo="form.nif" formato="O NIF tem 9 dígitos."></erros-campo>
     </div>
   </div>
@@ -34,7 +34,7 @@
     <div class="linha-campos">
       <div class="campo">
         <label for="codPostal{{$index}}">Código postal</label>
-        <input id="codPostal{{$index}}" name="codPostal" type="text" placeholder="9000-123" ng-model="morada.codPostal" required>
+        <input id="codPostal{{$index}}" name="codPostal" type="text" placeholder="9000-123" ng-model="morada.codPostal" required apenas-numeros>
         <erros-campo campo="linha.codPostal"></erros-campo>
       </div>
       <div class="campo">
